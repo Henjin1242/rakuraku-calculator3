@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>らくらく計算機</title>
+
+<style>
+  body {
+    font-family: sans-serif;
+    margin: 16px;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  /* 計算機（最小構成） */
+  .calculator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .calculator input,
+  .calculator select,
+  .calculator button {
+    font-size: 14px;
+    padding: 4px;
+  }
+
+  /* URL入力 */
+  .url-bar {
+    margin-bottom: 10px;
+  }
+
+  .url-bar input {
+    width: 70%;
+    font-size: 14px;
+    padding: 4px;
+  }
+
+  .url-bar button {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+
+  /* 4:3 ビューア */
+  .viewer-wrapper {
+    width: 100%;
+    max-width: 960px;      /* 任意：大きすぎ防止 */
+    aspect-ratio: 4 / 3;  /* 4:3固定 */
+    border: 1px solid #ccc;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>らくらく計算機</h1>
+
+<div class="calculator">
+  <input type="number" id="num1">
+  <select id="op">
+    <option value="+">+</option>
+    <option value="-">−</option>
+    <option value="*">×</option>
+    <option value="/">÷</option>
+  </select>
+  <input type="number" id="num2">
+  <button onclick="calc()">=</button>
+  <span id="result">---</span>
+</div>
+
+<div class="url-bar">
+  <input type="text" id="url" placeholder="https://example.com">
+  <button onclick="openPage()">表示</button>
+</div>
+
+<div class="viewer-wrapper">
+  <iframe id="viewer"></iframe>
+</div>
+
+<script>
+function calc() {
+  const a = Number(document.getElementById("num1").value);
+  const b = Number(document.getElementById("num2").value);
+  const op = document.getElementById("op").value;
+
+  let r;
+  if (op === "+") r = a + b;
+  if (op === "-") r = a - b;
+  if (op === "*") r = a * b;
+  if (op === "/") r = b === 0 ? "エラー" : a / b;
+
+  document.getElementById("result").textContent = r;
+}
+
+function openPage() {
+  const url = document.getElementById("url").value;
+  document.getElementById("viewer").src = url;
+}
+</script>
+
+</body>
+</html>
